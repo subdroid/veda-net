@@ -1,0 +1,135 @@
+.research {
+  --rs-border: #d6d3d1;
+  --rs-card: #ffffff;
+  --rs-muted: #78716c;
+  --rs-accent: #c2410c;
+  width: 100%;
+  max-width: 46rem;
+  box-sizing: border-box;
+  padding: 0 16px 32px;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .research {
+    --rs-border: #44403c;
+    --rs-card: #292524;
+    --rs-muted: #a8a29e;
+  }
+}
+
+.rs-intro {
+  margin: 0 0 12px;
+  color: var(--rs-muted);
+}
+
+.rs-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rs-border);
+  background: var(--rs-card);
+  color: inherit;
+  resize: vertical;
+}
+
+.rs-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.rs-btn {
+  font: inherit;
+  padding: 0.5rem 1.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--rs-accent);
+  background: var(--rs-accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.rs-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rs-muted {
+  font-size: 0.8rem;
+  color: var(--rs-muted);
+}
+
+.rs-result {
+  margin-top: 16px;
+  background: var(--rs-card);
+  border: 1px solid var(--rs-border);
+  border-radius: 8px;
+  padding: 12px 16px 16px;
+}
+
+.rs-result h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.rs-steps {
+  margin: 8px 0 12px;
+  font-size: 0.85rem;
+}
+
+.rs-steps > summary {
+  cursor: pointer;
+  color: var(--rs-muted);
+}
+
+.rs-steps ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.rs-steps li {
+  margin-bottom: 4px;
+}
+
+.rs-steps details {
+  margin-left: 4px;
+}
+
+.rs-steps details summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--rs-muted);
+}
+
+.rs-steps pre {
+  white-space: pre-wrap;
+  font: inherit;
+  font-size: 0.75rem;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(120, 113, 108, 0.12);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.rs-answer {
+  border-top: 1px solid var(--rs-border);
+  padding-top: 8px;
+  line-height: 1.5;
+}
+
+.rs-answer p {
+  margin: 0.5rem 0;
+}
+
+.rs-answer h4 {
+  margin: 0.9rem 0 0.2rem;
+}
+
+.rs-answer ul {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+}

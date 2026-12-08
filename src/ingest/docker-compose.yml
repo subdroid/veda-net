@@ -1,0 +1,19 @@
+services:
+  ingest:
+    build:
+      context: ..
+      dockerfile: ingest/Dockerfile
+    container_name: veda-ingest
+    ports:
+      - "8000:8000"
+    volumes:
+      # Source PDF (read-only) and the output folder
+      - "../Four Vedas - English Translation.pdf:/app/Four Vedas - English Translation.pdf:ro"
+      - ../data:/app/data
+    networks:
+      - vanet
+
+networks:
+  vanet:
+    external: true
+    name: vanet-network

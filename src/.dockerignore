@@ -1,0 +1,6 @@
+.venv
+data
+web
+*.pdf
+**/__pycache__
+**/*.pyc

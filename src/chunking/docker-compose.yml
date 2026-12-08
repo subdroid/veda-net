@@ -1,0 +1,23 @@
+services:
+  chunking:
+    build:
+      context: ..
+      dockerfile: chunking/Dockerfile
+    container_name: veda-chunking
+    ports:
+      - "8100:8100"
+    environment:
+      # vLLM runs natively on the Mac; Docker Desktop exposes the host as host.docker.internal
+      LLM_BASE_URL: http://host.docker.internal:8001/v1
+      LLM_MODEL: qwen3-4b
+      CONTEXT_WORKERS: "16"
+    volumes:
+      # Pages come from ingest; hymns and chunks are written back here
+      - ../data:/app/data
+    networks:
+      - vanet
+
+networks:
+  vanet:
+    external: true
+    name: vanet-network

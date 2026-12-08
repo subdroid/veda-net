@@ -1,0 +1,23 @@
+services:
+  research:
+    build:
+      context: ..
+      dockerfile: research/Dockerfile
+    container_name: veda-research
+    ports:
+      - "8300:8300"
+    environment:
+      # vLLM runs natively on the Mac, and must be started with tool calling (model_serve/serve_vllm.sh does)
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:8001/v1}
+      LLM_MODEL: qwen3-4b
+      # the knowledge graph is read through the extraction service's /graph API
+      GRAPH_API: http://veda-extraction:8200
+      RESEARCH_PLANNING: "1"
+      RESEARCH_THINKING: "0"
+    networks:
+      - vanet
+
+networks:
+  vanet:
+    external: true
+    name: vanet-network

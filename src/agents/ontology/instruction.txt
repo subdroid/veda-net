@@ -1,0 +1,1 @@
+Build a knowledge graph of Indic religious texts. Capture gods, seers and rituals, their types and hierarchies, and what each text says about them, with the source of every claim, so that texts can be compared and research agents can ask whether they agree, and what that suggests about when they were composed.

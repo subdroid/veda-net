@@ -1,0 +1,25 @@
+services:
+  extraction:
+    build:
+      context: ..
+      dockerfile: extraction/Dockerfile
+    container_name: veda-extraction
+    ports:
+      - "8200:8200"
+    environment:
+      # vLLM runs natively on the Mac; Docker Desktop exposes the host as host.docker.internal
+      LLM_BASE_URL: http://host.docker.internal:8001/v1
+      LLM_MODEL: qwen3-4b
+      EXTRACT_WORKERS: "8"
+      # the graph database (graph/docker-compose.yml) on the same network
+      NEO4J_URI: bolt://veda-neo4j:7687
+    volumes:
+      # Hymns come from chunking; ontology, extractions, reports and graph summaries are written back here
+      - ../data:/app/data
+    networks:
+      - vanet
+
+networks:
+  vanet:
+    external: true
+    name: vanet-network
